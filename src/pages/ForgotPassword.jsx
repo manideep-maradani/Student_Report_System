@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { ThemeToggle } from '../components/ui.jsx';
 
 export default function ForgotPassword() {
   const { resetPassword } = useAuth();
@@ -16,6 +17,7 @@ export default function ForgotPassword() {
   };
   return (
     <div className="login">
+      <ThemeToggle floating />
       <div className="lside"><div className="logo">SR</div><h1>Reset your password</h1><p>Frontend demo: no email is sent.</p></div>
       <div className="lform">
         <form onSubmit={submit}>

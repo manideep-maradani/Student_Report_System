@@ -1,14 +1,17 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useData, useCurrentStudent } from '../context/DataContext.jsx';
+import { useData, useCurrentStudent, useMyDeadlines } from '../context/DataContext.jsx';
 import { avg, attAvg, attSt, perf } from '../utils/calc.js';
 import { SUBJECTS } from '../data/seed.js';
-import { LevelBar, LineChart, RemarkItem, StatCard } from '../components/ui.jsx';
+import { Badge, LevelBar, LineChart, RemarkItem, StatCard } from '../components/ui.jsx';
+import { daysLeft, dueStatus, fmtDate } from '../utils/dates.js';
+import { inr } from '../utils/razorpay.js';
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const { students, remarks, grade } = useData();
+  const { students, remarks, grade, deadlines, feeOf } = useData();
   const s = useCurrentStudent();
+  const mine = useMyDeadlines().filter((d) => daysLeft(d.due) >= 0).slice(0, 3);
   if (user.role === 'admin') {
     const all = students.reduce((x, t) => x + avg(t), 0) / students.length;
     const att = Math.round(students.reduce((x, t) => x + attAvg(t), 0) / students.length);
@@ -29,16 +32,23 @@ export default function Dashboard() {
           </div>
           <div className="card"><h2>Recent remarks</h2>{remarks.slice(0, 3).map((r, i) => <RemarkItem key={i} r={r} showName />)}</div>
         </div>
+        <div className="card mt"><div className="sb"><h2>Upcoming deadlines</h2><Link className="btn s o" to="/deadlines">Publish / manage</Link></div>
+          {deadlines.filter((d) => daysLeft(d.due) >= 0).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 3).map((d) => (
+            <div className="rm" key={d.id}><b>{d.title}</b> <Badge v={dueStatus(d.due)} /><br /><small>{d.sub} · {fmtDate(d.due)}</small></div>))}
+          {!deadlines.some((d) => daysLeft(d.due) >= 0) && <p className="note">No upcoming deadlines. Publish one for your students.</p>}
+        </div>
         <div className="card mt"><h2>Quick access</h2>
           <div className="qa">
             <Link className="btn o" to="/students">Student records</Link><Link className="btn o" to="/marks">Enter marks</Link>
             <Link className="btn o" to="/attendance">Manage attendance</Link><Link className="btn o" to="/remarks">Add remarks</Link><Link className="btn o" to="/reports">Reports</Link>
+            <Link className="btn o" to="/deadlines">Publish deadline</Link><Link className="btn o" to="/fees">Fees</Link>
           </div>
         </div>
       </>
     );
   }
   const a = Math.round(avg(s));
+  const fee = feeOf(s.id);
   return (
     <>
       <div className="card"><div className="dl">
@@ -57,8 +67,19 @@ export default function Dashboard() {
           {remarks.filter((r) => r.sid === s.id).slice(0, 3).map((r, i) => <RemarkItem key={i} r={r} />)}
         </div>
       </div>
+      <div className="grid g2 mt">
+        <div className="card"><div className="sb"><h2>Upcoming deadlines</h2><Link className="btn s o" to="/deadlines">View all</Link></div>
+          {mine.map((d) => (
+            <div className="rm" key={d.id}><b>{d.title}</b> <Badge v={dueStatus(d.due)} /><br /><small>{d.sub} · {fmtDate(d.due)}</small></div>))}
+          {!mine.length && <p className="note">No upcoming deadlines.</p>}
+        </div>
+        <div className="card"><div className="sb"><h2>Fees</h2><Link className="btn s o" to="/fees">{fee.pending > 0 ? 'Pay now' : 'View'}</Link></div>
+          <b style={{ fontSize: 24 }}>{inr(fee.pending)}</b> <Badge v={fee.status} />
+          <p className="note">{fee.pending > 0 ? 'Pending of ' + inr(fee.total) + ' · due ' + fmtDate(fee.due) : 'All fees are paid.'}</p>
+        </div>
+      </div>
       <div className="card mt"><h2>Quick access</h2>
-        <div className="qa"><Link className="btn o" to="/marks">Marks</Link><Link className="btn o" to="/attendance">Attendance</Link><Link className="btn" to="/reports">View full report</Link></div>
+        <div className="qa"><Link className="btn o" to="/marks">Marks</Link><Link className="btn o" to="/deadlines">Deadlines</Link><Link className="btn o" to="/fees">Fees</Link><Link className="btn o" to="/attendance">Attendance</Link><Link className="btn" to="/reports">View full report</Link></div>
       </div>
     </>
   );

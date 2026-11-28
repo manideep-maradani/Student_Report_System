@@ -1,3 +1,4 @@
+import { addDays } from '../utils/dates.js';
 // Sample data only (fictional). Replace with API/database calls when a backend is added.
 export const SUBJECTS=['Mathematics','Operating System','Front End Development and Frame Works for Web Applications','AIML','Computer Networks'];
 export const TERMS=['InSem 1','InSem 2','Lab Internal','EndSem'];
@@ -18,3 +19,12 @@ remarks:[
 {sid:'STU1002',sub:'Artificial Intelligence',fac:'Dr. A. Joe Nithin ',date:'2025-09-15',text:'Improving steadily. Attend the extra problem sessions.'},
 {sid:'STU1004',sub:'Operating System',fac:'Dr. A. Bhagya Lakshmi',date:'2025-09-18',text:'Excellent problem solving. Consistent improvement.'},
 {sid:'STU1005',sub:'Computer Networks',fac:'Dr. K. Uday Kiran',date:'2025-09-22',text:'Low attendance is affecting results. Please meet the faculty.'}]};}
+
+// Fee settings. A student without a saved override uses these defaults.
+export const DEFAULT_FEE = 60000;
+export const defaultFeeDue = () => new Date().getFullYear() + '-12-31';
+// Sample deadlines relative to today so the alerts are visible on first run.
+export function defaultDeadlines(){return[
+{id:'DL1',title:'Front End project submission',sub:'Front End Development and Frame Works for Web Applications',desc:'Submit the final React project (source code and a short report) to the faculty.',due:addDays(2),priority:'high',audience:'all',by:'Prof. E. Sai Kumar',created:new Date().toISOString()},
+{id:'DL2',title:'Mathematics assignment 3',sub:'Mathematics',desc:'Complete all problems from Unit 3 and submit the handwritten sheets.',due:addDays(6),priority:'normal',audience:'all',by:'Prof. E. Sai Kumar',created:new Date().toISOString()},
+{id:'DL3',title:'Computer Networks lab record',sub:'Computer Networks',desc:'Lab record with all experiments signed by the lab in-charge.',due:addDays(12),priority:'normal',audience:'all',by:'Prof. E. Sai Kumar',created:new Date().toISOString()}];}

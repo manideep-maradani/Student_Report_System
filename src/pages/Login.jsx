@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { ThemeToggle } from '../components/ui.jsx';
 
 export default function Login() {
   const { login } = useAuth();
@@ -17,6 +18,7 @@ export default function Login() {
   };
   return (
     <div className="login">
+      <ThemeToggle floating />
       <div className="lside"><div className="logo">SR</div><h1>Student Report System</h1><p>Marks, attendance and faculty remarks in one place.</p></div>
       <div className="lform">
         <form onSubmit={submit}>

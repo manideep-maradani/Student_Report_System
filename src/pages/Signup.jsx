@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ADMIN_CODE, useAuth } from '../context/AuthContext.jsx';
 import { useData } from '../context/DataContext.jsx';
+import { ThemeToggle } from '../components/ui.jsx';
 
 export default function Signup() {
   const { signup } = useAuth();
@@ -17,6 +18,7 @@ export default function Signup() {
   };
   return (
     <div className="login">
+      <ThemeToggle floating />
       <div className="lside"><div className="logo">SR</div><h1>Create your account</h1><p>Admins manage academic records. Users view a student's report.</p></div>
       <div className="lform">
         <form onSubmit={submit}>

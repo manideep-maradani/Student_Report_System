@@ -10,6 +10,8 @@ import Marks from './pages/Marks.jsx';
 import Attendance from './pages/Attendance.jsx';
 import Remarks from './pages/Remarks.jsx';
 import Reports from './pages/Reports.jsx';
+import Deadlines from './pages/Deadlines.jsx';
+import Fees from './pages/Fees.jsx';
 
 // Pages inside the app need a logged-in user; otherwise go to /login.
 function Protected({ children }) {
@@ -31,6 +33,8 @@ export default function App() {
         <Route path="/attendance" element={<Attendance />} />
         <Route path="/remarks" element={<Remarks />} />
         <Route path="/reports" element={<Reports />} />
+        <Route path="/deadlines" element={<Deadlines />} />
+        <Route path="/fees" element={<Fees />} />
       </Route>
       <Route path="*" element={<Navigate to={user ? '/dashboard' : '/login'} replace />} />
     </Routes>
